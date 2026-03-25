@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<launch>
+    <let name="urdf_path" 
+         value="$(find-pkg-share my_robot_description)/urdf/my_robot.urdf.xacro" />
+    <let name="rviz_config_path"
+         value="$(find-pkg-share my_robot_bringup)/rviz/urdf_config.rviz" />
+
+    <!-- Set use_sim_time parameter -->
+    <arg name="use_sim_time" default="true"/>
+
+    <!-- Launch Gazebo -->
+    <include file="$(find-pkg-share gazebo_ros)/launch/gazebo.launch.py">
+        <arg name="world" value="$(find-pkg-share my_robot_bringup)/worlds/test1.world" />
+    </include>
+
+    <!-- Robot State Publisher -->
+    <node pkg="robot_state_publisher" exec="robot_state_publisher" name="robot_state_publisher">
+        <param name="robot_description" value="$(command 'xacro $(var urdf_path)')"/>
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+    <!-- Spawn the robot -->
+    <node pkg="gazebo_ros" exec="spawn_entity.py"
+          args="-topic robot_description -entity my_robot" />
+
+    <!-- Include SLAM launch file -->
+    <include file="$(find-pkg-share my_robot_bringup)/launch/slam.launch.xml"/>
+
+    <!-- Launch RViz -->
+    <node pkg="rviz2" exec="rviz2" name="rviz2" output="screen" 
+          args="-d $(var rviz_config_path)">
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+    <!-- Launch obstacle avoidance -->
+    <node pkg="my_robot_nav" exec="obstacle_avoidance" name="obstacle_avoidance">
+        <param name="use_sim_time" value="true"/>
+    </node>
+</launch>

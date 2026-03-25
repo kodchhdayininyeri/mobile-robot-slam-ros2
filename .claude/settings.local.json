@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp -r \"C:/Users/emirh/Downloads/project-i-kodchhdayininyeri-main/src/src/my_robot_bringup\" \"C:/Users/emirh/Downloads/project-i-kodchhdayininyeri-main/\")",
+      "Bash(cp -r \"C:/Users/emirh/Downloads/project-i-kodchhdayininyeri-main/src/src/my_robot_description\" \"C:/Users/emirh/Downloads/project-i-kodchhdayininyeri-main/\")",
+      "Bash(cp -r \"C:/Users/emirh/Downloads/project-i-kodchhdayininyeri-main/src/src/my_robot_nav\" \"C:/Users/emirh/Downloads/project-i-kodchhdayininyeri-main/\")"
+    ]
+  }
+}

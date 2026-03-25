@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="circular_maze">
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- Create circular walls using multiple straight segments -->
+    <model name="circular_maze">
+      <static>true</static>
+      <link name="link">
+        <!-- Outer circle (approximated with 16 segments) -->
+        <!-- Add 16 wall segments here in a circle -->
+        
+        <!-- Inner spiral walls -->
+        <collision name="spiral1">
+          <pose>0 0 1 0 0 0.785</pose>
+          <geometry>
+            <box>
+              <size>4 0.2 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="spiral1_visual">
+          <pose>0 0 1 0 0 0.785</pose>
+          <geometry>
+            <box>
+              <size>4 0.2 2</size>
+            </box>
+          </geometry>
+        </visual>
+
+        <!-- Add more spiral segments rotated at different angles -->
+      </link>
+    </model>
+  </world>
+</sdf> 

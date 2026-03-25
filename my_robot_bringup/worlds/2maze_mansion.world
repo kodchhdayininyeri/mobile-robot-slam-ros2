@@ -1,0 +1,257 @@
+<?xml version="1.0"?>
+<sdf version='1.7'>
+  <world name='maze_mansion'>
+    <!-- Standard includes -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- Physics -->
+    <physics type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <!-- Main structure - Enclosed space -->
+    <model name='mansion'>
+      <static>1</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name='walls'>
+        <!-- Outer walls -->
+        <!-- North wall -->
+        <collision name='wall_n'>
+          <pose>0 5 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.2 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='wall_n_vis'>
+          <pose>0 5 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.2 2</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Wood</name>
+            </script>
+          </material>
+        </visual>
+
+        <!-- South wall -->
+        <collision name='wall_s'>
+          <pose>0 -5 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.2 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='wall_s_vis'>
+          <pose>0 -5 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.2 2</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Wood</name>
+            </script>
+          </material>
+        </visual>
+
+        <!-- East wall -->
+        <collision name='wall_e'>
+          <pose>5 0 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 10.2 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='wall_e_vis'>
+          <pose>5 0 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 10.2 2</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Wood</name>
+            </script>
+          </material>
+        </visual>
+
+        <!-- West wall -->
+        <collision name='wall_w'>
+          <pose>-5 0 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 10.2 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='wall_w_vis'>
+          <pose>-5 0 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 10.2 2</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Wood</name>
+            </script>
+          </material>
+        </visual>
+
+        <!-- Interior walls -->
+        <!-- Room divider 1 -->
+        <collision name='wall_div1'>
+          <pose>-2 0 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 6 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='wall_div1_vis'>
+          <pose>-2 0 1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 6 2</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Wood</name>
+            </script>
+          </material>
+        </visual>
+
+        <!-- Room divider 2 -->
+        <collision name='wall_div2'>
+          <pose>2 1 1 0 0 1.5708</pose>
+          <geometry>
+            <box>
+              <size>0.2 6 2</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='wall_div2_vis'>
+          <pose>2 1 1 0 0 1.5708</pose>
+          <geometry>
+            <box>
+              <size>0.2 6 2</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Wood</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Furniture and Obstacles -->
+    <!-- Bookshelf 1 -->
+    <include>
+      <name>bookshelf1</name>
+      <uri>model://bookshelf</uri>
+      <pose>-4 3 0 0 0 0</pose>
+    </include>
+
+    <!-- Bookshelf 2 -->
+    <include>
+      <name>bookshelf2</name>
+      <uri>model://bookshelf</uri>
+      <pose>4 -3 0 0 0 1.5708</pose>
+    </include>
+
+    <!-- Table 1 -->
+    <include>
+      <name>table1</name>
+      <uri>model://cafe_table</uri>
+      <pose>-3 -2 0 0 0 0</pose>
+    </include>
+
+    <!-- Cabinet -->
+    <include>
+      <name>cabinet1</name>
+      <uri>model://cabinet</uri>
+      <pose>3 4 0 0 0 3.14159</pose>
+    </include>
+
+    <!-- Some boxes for additional obstacles -->
+    <model name='box1'>
+      <static>1</static>
+      <pose>0 2 0.5 0 0 0.7</pose>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>0.5 0.5 1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>0.5 0.5 1</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Wood</name>
+            </script>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Additional decorative elements -->
+    <include>
+      <name>bowl1</name>
+      <uri>model://bowl</uri>
+      <pose>-3 -2 0.65 0 0 0</pose>
+    </include>
+
+    <!-- Scene properties -->
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+
+    <!-- Lighting -->
+    <light name='point_light1' type='point'>
+      <pose>0 0 3 0 0 0</pose>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>20</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+    </light>
+  </world>
+</sdf> 
